@@ -256,14 +256,18 @@ paulinia_st <- ggplot(paulinia_qualar, aes(x = DATA, y = MEDIA_MP25))+
   )
   
 
-#BOXPLOT
-campinas_qualar <- readRDS("dados_QUALAR/dados_processados/missForest/mf_campinas.rds")
-limeira_qualar <- readRDS("dados_QUALAR/dados_processados/missForest/mf_limeira.rds")
-paulinia_qualar <- readRDS("dados_QUALAR/dados_processados/missForest/mf_paulinia.rds")
+#BOXPLOT dados do QUALAR
+campinas_qualar <- readRDS("dados_QUALAR/campinas_qualar_media.rds")
+limeira_qualar <- readRDS("dados_QUALAR/limeira_qualar_media.rds")
+paulinia_qualar <- readRDS("dados_QUALAR/paulinia_qualar_media.rds")
 
-campinas_qualar_sem_proces <- readRDS("dados_QUALAR/dados_processados/campinas_rem_17.rds")
-limeira_qualar_sem_proces <- readRDS("dados_QUALAR/dados_processados/limeira_rem_17.rds")
-paulinia_qualar_sem_proces <- readRDS("dados_QUALAR/dados_processados/paulinia_rem_17.rds")
+campinas_qualar_rem_17 <- readRDS("dados_QUALAR/dados_processados/campinas_rem_17.rds")
+limeira_qualar_rem_17 <- readRDS("dados_QUALAR/dados_processados/limeira_rem_17.rds")
+paulinia_qualar_rem_17 <- readRDS("dados_QUALAR/dados_processados/paulinia_rem_17.rds")
+
+campinas_qualar_imp<- readRDS("dados_QUALAR/dados_processados/missForest/mf_campinas.rds")
+limeira_qualar_imp <- readRDS("dados_QUALAR/dados_processados/missForest/mf_limeira.rds")
+paulinia_qualar_imp <- readRDS("dados_QUALAR/dados_processados/missForest/mf_paulinia.rds")
 
 gera_boxplot_qualar <- function(df, atributo, nome_eixo_y = atributo) {
   ggplot(df, aes(x = format(DATA, "%Y"), y = {{ atributo }}, fill = format(DATA, "%Y"))) +
@@ -284,26 +288,43 @@ gera_boxplot_qualar <- function(df, atributo, nome_eixo_y = atributo) {
     )
 }
 
-boxplot_campinas_mp <- gera_boxplot_qualar(campinas_qualar, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_campinas_temp <- gera_boxplot_qualar(campinas_qualar, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_campinas_ur <- gera_boxplot_qualar(campinas_qualar, MEDIA_UMIDADE,"Umidade Relativa (%)")
-boxplot_campinas_mp_si <- gera_boxplot_qualar(campinas_qualar_sem_proces, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_campinas_temp_si <- gera_boxplot_qualar(campinas_qualar_sem_proces, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_campinas_ur_si <- gera_boxplot_qualar(campinas_qualar_sem_proces, MEDIA_UMIDADE,"Umidade Relativa (%)")
+boxplot_campinas_mp <- gera_boxplot_qualar(campinas_qualar, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_campinas_temp <- gera_boxplot_qualar(campinas_qualar, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_campinas_ur <- gera_boxplot_qualar(campinas_qualar, MEDIA_UMIDADE, "Umidade Relativa (%)")
 
-boxplot_limeira_mp <- gera_boxplot_qualar(limeira_qualar, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_limeira_temp <- gera_boxplot_qualar(limeira_qualar, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_limeira_ur <- gera_boxplot_qualar(limeira_qualar, MEDIA_UMIDADE,"Umidade Relativa (%)")
-boxplot_limeira_mp_si <- gera_boxplot_qualar(limeira_qualar_sem_proces, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_limeira_temp_si <- gera_boxplot_qualar(limeira_qualar_sem_proces, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_limeira_ur_si <- gera_boxplot_qualar(limeira_qualar_sem_proces, MEDIA_UMIDADE,"Umidade Relativa (%)")
+boxplot_campinas_mp_rem_17 <- gera_boxplot_qualar(campinas_qualar_rem_17, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_campinas_temp_rem_17 <- gera_boxplot_qualar(campinas_qualar_rem_17, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_campinas_ur_rem_17 <- gera_boxplot_qualar(campinas_qualar_rem_17, MEDIA_UMIDADE, "Umidade Relativa (%)")
 
-boxplot_paulinia_mp <- gera_boxplot_qualar(paulinia_qualar, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_paulinia_temp <- gera_boxplot_qualar(paulinia_qualar, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_paulinia_ur <- gera_boxplot_qualar(paulinia_qualar, MEDIA_UMIDADE,"Umidade Relativa (%)")
-boxplot_paulinia_mp_si <- gera_boxplot_qualar(paulinia_qualar_sem_proces, MEDIA_MP25,"MP2,5 (µg/m³)")
-boxplot_paulinia_temp_si <- gera_boxplot_qualar(paulinia_qualar_sem_proces, MEDIA_TEMP,"Temperatura (°C)")
-boxplot_paulinia_ur_si <- gera_boxplot_qualar(paulinia_qualar_sem_proces, MEDIA_UMIDADE,"Umidade Relativa (%)")
+boxplot_campinas_mp_imp <- gera_boxplot_qualar(campinas_qualar_imp, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_campinas_temp_imp <- gera_boxplot_qualar(campinas_qualar_imp, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_campinas_ur_imp <- gera_boxplot_qualar(campinas_qualar_imp, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+
+boxplot_limeira_mp <- gera_boxplot_qualar(limeira_qualar, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_limeira_temp <- gera_boxplot_qualar(limeira_qualar, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_limeira_ur <- gera_boxplot_qualar(limeira_qualar, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+boxplot_limeira_mp_rem_17 <- gera_boxplot_qualar(limeira_qualar_rem_17, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_limeira_temp_rem_17 <- gera_boxplot_qualar(limeira_qualar_rem_17, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_limeira_ur_rem_17 <- gera_boxplot_qualar(limeira_qualar_rem_17, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+boxplot_limeira_mp_imp <- gera_boxplot_qualar(limeira_qualar_imp, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_limeira_temp_imp <- gera_boxplot_qualar(limeira_qualar_imp, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_limeira_ur_imp <- gera_boxplot_qualar(limeira_qualar_imp, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+
+boxplot_paulinia_mp <- gera_boxplot_qualar(paulinia_qualar, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_paulinia_temp <- gera_boxplot_qualar(paulinia_qualar, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_paulinia_ur <- gera_boxplot_qualar(paulinia_qualar, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+boxplot_paulinia_mp_rem_17 <- gera_boxplot_qualar(paulinia_qualar_rem_17, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_paulinia_temp_rem_17 <- gera_boxplot_qualar(paulinia_qualar_rem_17, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_paulinia_ur_rem_17 <- gera_boxplot_qualar(paulinia_qualar_rem_17, MEDIA_UMIDADE, "Umidade Relativa (%)")
+
+boxplot_paulinia_mp_imp <- gera_boxplot_qualar(paulinia_qualar_imp, MEDIA_MP25, "MP2,5 (µg/m³)")
+boxplot_paulinia_temp_imp <- gera_boxplot_qualar(paulinia_qualar_imp, MEDIA_TEMP, "Temperatura (°C)")
+boxplot_paulinia_ur_imp <- gera_boxplot_qualar(paulinia_qualar_imp, MEDIA_UMIDADE, "Umidade Relativa (%)")
 
 #BOXPLOT internações
 campinas_internacoes <- readRDS("dados_SIH/Cidades/internacoes_Campinas.rds")
@@ -332,12 +353,16 @@ boxplot_inter_camp <- gera_boxplot_inter(campinas_internacoes)
 boxplot_inter_lim <- gera_boxplot_inter(limeira_internacoes)
 boxplot_inter_paul <- gera_boxplot_inter(paulinia_internacoes)
 
-#Estatísticas
+#Estatísticas dados do QUALAR
 estatisticas <- function(df, cidade, impute){
   cat("Cidade:", cidade, "(Todos os anos)\n")
   
-  if (impute == 1) {
-    cat("(Dados imputados por missForest)\n")
+  if(impute == -1){
+    cat("(Dados brutos extraídos do QUALAR)\n")
+  } else if(impute == 0){
+    cat("(Considerando apenas dias com monitoramento >= 17 horas")
+  } else{
+    cat("Dados imputados com missForest")
   }
 
   media_mp <- mean(df$MEDIA_MP25, na.rm = TRUE)
@@ -465,14 +490,17 @@ estatisticas <- function(df, cidade, impute){
   }
 }
 
-estatisticas(campinas_qualar, "Campinas", 1)
-estatisticas(campinas_qualar_sem_proces, "Campinas", 0)
+estatisticas(campinas_qualar, "Campinas", -1)
+estatisticas(campinas_qualar_rem_17, "Campinas", 0)
+estatisticas(campinas_qualar_imp, "Campinas", 1)
 
-estatisticas(limeira_qualar, "Limeira", 1)
-estatisticas(limeira_qualar_sem_proces, "Limeira", 0)
+estatisticas(limeira_qualar, "Limeira", -1)
+estatisticas(limeira_qualar_rem_17, "Limeira", 0)
+estatisticas(limeira_qualar_imp, "Limeira", 1)
 
-estatisticas(paulinia_qualar, "Paulínia", 1)
-estatisticas(paulinia_qualar_sem_proces, "Paulínia", 0)
+estatisticas(paulinia_qualar, "Paulínia", -1)
+estatisticas(paulinia_qualar_rem_17, "Paulínia", 0)
+estatisticas(paulinia_qualar_imp, "Paulínia", 1)
 
 #Estatísticas Internações
 estatisticas_internacoes <- function(df, cidade){
