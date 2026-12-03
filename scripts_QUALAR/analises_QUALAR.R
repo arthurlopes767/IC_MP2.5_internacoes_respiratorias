@@ -371,6 +371,7 @@ estatisticas <- function(df, cidade, impute){
   max_mp <- max(df$MEDIA_MP25, na.rm = TRUE)
   dp_mp <- sd(df$MEDIA_MP25, na.rm = TRUE)
   var_mp <- var(df$MEDIA_MP25, na.rm = TRUE)
+  cv_mp <- ((dp_mp/media_mp)*100)
   
   media_temp <- mean(df$MEDIA_TEMP, na.rm = TRUE)
   median_temp <- median(df$MEDIA_TEMP, na.rm = TRUE)
@@ -378,6 +379,7 @@ estatisticas <- function(df, cidade, impute){
   max_temp <- max(df$MEDIA_TEMP, na.rm = TRUE)
   dp_temp <- sd(df$MEDIA_TEMP, na.rm = TRUE)
   var_temp <- var(df$MEDIA_TEMP, na.rm = TRUE)
+  cv_temp <- ((dp_temp/media_temp)*100)
   
   media_ur <- mean(df$MEDIA_UMIDADE, na.rm = TRUE)
   median_ur <- median(df$MEDIA_UMIDADE, na.rm = TRUE)
@@ -385,6 +387,7 @@ estatisticas <- function(df, cidade, impute){
   max_ur <- max(df$MEDIA_UMIDADE, na.rm = TRUE)
   dp_ur <- sd(df$MEDIA_UMIDADE, na.rm = TRUE)
   var_ur <- var(df$MEDIA_UMIDADE, na.rm = TRUE)
+  cv_ur <- ((dp_ur/media_ur)*100)
   
   dia_maior_concentracao <- df |>
     slice_max(order_by = MEDIA_MP25, n = 1) |>
@@ -397,21 +400,27 @@ estatisticas <- function(df, cidade, impute){
     "\nMaterial Particulado 2,5 (μg/m³)",
     "\nMédia:", media_mp, "\nMediana:", median_mp,
     "\nMínimo:", min_mp, "\nMáximo:", max_mp,
-    "\nVariância:", var_mp, "\nDesvio Padrão:", dp_mp, "\n\n"
+    "\nVariância:", var_mp, "\nDesvio Padrão:", dp_mp, 
+    "\nCoeficiente de Variação:", cv_mp,
+    "\n\n"
   )
   
   cat(
     "Temperatura (°C)",
     "\nMédia:", media_temp, "\nMediana:", median_temp,
     "\nMínimo:", min_temp, "\nMáximo:", max_temp,
-    "\nVariância:", var_temp, "\nDesvio Padrão:", dp_temp, "\n\n"
+    "\nVariância:", var_temp, "\nDesvio Padrão:", dp_temp, 
+    "\nCoeficiente de Variação:", cv_temp,
+    "\n\n"
   )
   
   cat(
     "Umidade Relativa (%)",
     "\nMédia:", media_ur, "\nMediana:", median_ur,
     "\nMínimo:", min_ur, "\nMáximo:", max_ur,
-    "\nVariância:", var_ur, "\nDesvio Padrão:", dp_ur, "\n\n"
+    "\nVariância:", var_ur, "\nDesvio Padrão:", dp_ur, 
+    "\nCoeficiente de Variação:", cv_ur,
+    "\n\n"
   )
   
   cat(
@@ -433,6 +442,7 @@ estatisticas <- function(df, cidade, impute){
     max_mp <- max(df_ano$MEDIA_MP25, na.rm = TRUE)
     dp_mp <- sd(df_ano$MEDIA_MP25, na.rm = TRUE)
     var_mp <- var(df_ano$MEDIA_MP25, na.rm = TRUE)
+    cv_mp <- ((dp_mp/media_mp)*100)
     
     media_temp <- mean(df_ano$MEDIA_TEMP, na.rm = TRUE)
     median_temp <- median(df_ano$MEDIA_TEMP, na.rm = TRUE)
@@ -440,6 +450,7 @@ estatisticas <- function(df, cidade, impute){
     max_temp <- max(df_ano$MEDIA_TEMP, na.rm = TRUE)
     dp_temp <- sd(df_ano$MEDIA_TEMP, na.rm = TRUE)
     var_temp <- var(df_ano$MEDIA_TEMP, na.rm = TRUE)
+    cv_temp <- ((dp_temp/media_temp)*100)
     
     media_ur <- mean(df_ano$MEDIA_UMIDADE, na.rm = TRUE)
     median_ur <- median(df_ano$MEDIA_UMIDADE, na.rm = TRUE)
@@ -447,6 +458,7 @@ estatisticas <- function(df, cidade, impute){
     max_ur <- max(df_ano$MEDIA_UMIDADE, na.rm = TRUE)
     dp_ur <- sd(df_ano$MEDIA_UMIDADE, na.rm = TRUE)
     var_ur <- var(df_ano$MEDIA_UMIDADE, na.rm = TRUE)
+    cv_ur <- ((dp_ur/media_ur)*100)
     
     dia_maior_concentracao_ano <- df_ano |>
       slice_max(order_by = MEDIA_MP25, n = 1) |>
@@ -462,21 +474,27 @@ estatisticas <- function(df, cidade, impute){
       "Material Particulado 2,5 (μg/m³)",
       "\nMédia:", media_mp, "\nMediana:", median_mp,
       "\nMínimo:", min_mp, "\nMáximo:", max_mp,
-      "\nVariância:", var_mp, "\nDesvio Padrão:", dp_mp, "\n\n"
+      "\nVariância:", var_mp, "\nDesvio Padrão:", dp_mp, 
+      "\nCoeficiente de Variação:", cv_mp,
+      "\n\n"
     )
     
     cat(
       "Temperatura (°C)",
       "\nMédia:", media_temp, "\nMediana:", median_temp,
       "\nMínimo:", min_temp, "\nMáximo:", max_temp,
-      "\nVariância:", var_temp, "\nDesvio Padrão:", dp_temp, "\n\n"
+      "\nVariância:", var_temp, "\nDesvio Padrão:", dp_temp, 
+      "\nCoeficiente de Variação:", cv_temp,
+      "\n\n"
     )
     
     cat(
       "Umidade Relativa (%)",
       "\nMédia:", media_ur, "\nMediana:", median_ur,
       "\nMínimo:", min_ur, "\nMáximo:", max_ur,
-      "\nVariância:", var_ur, "\nDesvio Padrão:", dp_ur, "\n\n"
+      "\nVariância:", var_ur, "\nDesvio Padrão:", dp_ur, 
+      "\nCoeficiente de Variação:", cv_ur,
+      "\n\n"
     )
     
     cat(
@@ -511,18 +529,21 @@ estatisticas_internacoes <- function(df, cidade){
   max_int <- max(df$TOTAL_INTER, na.rm = TRUE)
   dp_int <- sd(df$TOTAL_INTER, na.rm = TRUE)
   var_int <- var(df$TOTAL_INTER, na.rm = TRUE)
+  cv_int <- ((sd(df$TOTAL_INTER, na.rm = TRUE)/mean(df$TOTAL_INTER, na.rm = TRUE))*100)
   
   media_int_criancas <- mean(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
   median_int_criancas <- median(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
   max_int_criancas <- max(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
   dp_int_criancas <- sd(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
   var_int_criancas <- var(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
+  cv_int_criancas <- ((sd(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)/mean(df$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE))*100)
   
   media_int_idosos <- mean(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
   median_int_idosos <- median(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
   max_int_idosos <- max(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
   dp_int_idosos <- sd(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
   var_int_idosos <- var(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
+  cv_int_idosos <- ((sd(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)/mean(df$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE))*100)
   
   dia_maior_inter <- df |>
     slice_max(order_by = TOTAL_INTER, n = 1) |>
@@ -532,7 +553,9 @@ estatisticas_internacoes <- function(df, cidade){
     "\nInternações Totais",
     "\nMédia:", media_int, "\nMediana:", median_int,
     "\nMáximo:", max_int,
-    "\nVariância:", var_int, "\nDesvio Padrão:", dp_int, "\n\n"
+    "\nVariância:", var_int, "\nDesvio Padrão:", dp_int, 
+    "\nCoeficiente de Variação:", cv_int,
+    "\n\n"
   )
   
   cat(
@@ -544,14 +567,18 @@ estatisticas_internacoes <- function(df, cidade){
     "\nInternações de 0 a 5 anos",
     "\nMédia:", media_int_criancas, "\nMediana:", median_int_criancas,
     "\nMáximo:", max_int_criancas,
-    "\nVariância:", var_int_criancas, "\nDesvio Padrão:", dp_int_criancas, "\n\n"
+    "\nVariância:", var_int_criancas, "\nDesvio Padrão:", dp_int_criancas, 
+    "\nCoeficiente de Variação:", cv_int_criancas,
+    "\n\n"
   )
   
   cat(
     "\nInternações de idosos (>60 anos)",
     "\nMédia:", media_int_idosos, "\nMediana:", median_int_idosos,
     "\nMáximo:", max_int_idosos,
-    "\nVariância:", var_int_idosos, "\nDesvio Padrão:", dp_int_idosos, "\n\n"
+    "\nVariância:", var_int_idosos, "\nDesvio Padrão:", dp_int_idosos, 
+    "\nCoeficiente de Variação:", cv_int_idosos,
+    "\n\n"
   )
   
   ano_min <- as.Date("2021-01-01")
@@ -566,18 +593,21 @@ estatisticas_internacoes <- function(df, cidade){
     max_int <- max(df_ano$TOTAL_INTER, na.rm = TRUE)
     dp_int <- sd(df_ano$TOTAL_INTER, na.rm = TRUE)
     var_int <- var(df_ano$TOTAL_INTER, na.rm = TRUE)
+    cv_int <- ((sd(df_ano$TOTAL_INTER, na.rm = TRUE)/mean(df_ano$TOTAL_INTER, na.rm = TRUE))*100)
     
     media_int_criancas <- mean(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
     median_int_criancas <- median(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
     max_int_criancas <- max(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
     dp_int_criancas <- sd(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
     var_int_criancas <- var(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)
+    cv_int_criancas <- ((sd(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE)/mean(df_ano$INTER_ZERO_A_CINCO_ANOS, na.rm = TRUE))*100)
     
     media_int_idosos <- mean(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
     median_int_idosos <- median(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
     max_int_idosos <- max(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
     dp_int_idosos <- sd(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
     var_int_idosos <- var(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)
+    cv_int_idosos <- ((sd(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE)/mean(df_ano$INTER_MAIOR_IGUAL_SESSENTA_ANOS, na.rm = TRUE))*100)
     
     dia_maior_inter <- df_ano |>
       slice_max(order_by = TOTAL_INTER, n = 1) |>
@@ -590,21 +620,27 @@ estatisticas_internacoes <- function(df, cidade){
       "\nInternações Totais",
       "\nMédia:", media_int, "\nMediana:", median_int,
       "\nMáximo:", max_int,
-      "\nVariância:", var_int, "\nDesvio Padrão:", dp_int, "\n\n"
+      "\nVariância:", var_int, "\nDesvio Padrão:", dp_int, 
+      "\nCoeficiente de Variação:", cv_int,
+      "\n\n"
     )
     
     cat(
       "\nInternações de 0 a 5 anos",
       "\nMédia:", media_int_criancas, "\nMediana:", median_int_criancas,
       "\nMáximo:", max_int_criancas,
-      "\nVariância:", var_int_criancas, "\nDesvio Padrão:", dp_int_criancas, "\n\n"
+      "\nVariância:", var_int_criancas, "\nDesvio Padrão:", dp_int_criancas, 
+      "\nCoeficiente de Variação:", cv_int_criancas,
+      "\n\n"
     )
     
     cat(
       "\nInternações de idosos (>60 anos)",
       "\nMédia:", media_int_idosos, "\nMediana:", median_int_idosos,
       "\nMáximo:", max_int_idosos,
-      "\nVariância:", var_int_idosos, "\nDesvio Padrão:", dp_int_idosos, "\n\n"
+      "\nVariância:", var_int_idosos, "\nDesvio Padrão:", dp_int_idosos, 
+      "\nCoeficiente de Variação:", cv_int_idosos,
+      "\n\n"
     )
     
     cat(
